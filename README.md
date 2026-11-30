@@ -1090,9 +1090,9 @@ Router(config-if)#
 
 #### 11.2 BGP authentication
 
-BGP can use a password to create adjacency. This password must be enable globally but configure on each interface connected to another OSPF router.
+BGP can use a password to create adjacency. This password must be enable globally (in configuration mode) for each interface connected to another BGP router.
 
-Here is an example of BGP configuration using a password:
+Here is the BGP syntaxe using a password:
 
 ``` pascal
 neighbor {ip-address | peer-group-name} password string
