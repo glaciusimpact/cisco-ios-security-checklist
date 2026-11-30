@@ -17,7 +17,7 @@ Below is a checklist of measures to strengthen the security of Cisco switches an
 | [8. VLAN Attack Protection](#8-vlan-attack-protection)                   | [8.1 VTP mode transparent](#81-vtp-mode-transparent)<br>[8.2 Counter VLAN hopping](#82-counter-vlan-hopping)                                                                                   |
 | [9. Monitoring Protection](#9-monitoring-protection)                     | [9.1 SNMPv3](#91-snmpv3)                                                                                                                                                                       |
 | [10. Service Protection](#10-service-protection)                         | [10.1 NTP authentication](#101-ntp-authentication)                                                                                                                                             |
-| [11. Routing Protection](#11-routing-protection)                         | [11.1 OSPF authentication](111-ospf-authentication)<br>11.2 BGP authentication                                                                                                                 |
+| [11. Routing Protection](#11-routing-protection)                         | [11.1 OSPF authentication](#111-ospf-authentication)<br>[11.2 BGP authentication](#112-bgp-authentication)                                                                                     |
 
 Reference:
 - [Cisco IOS Encryption/Hash](#cisco-ios-encryptionhash)
@@ -1086,8 +1086,17 @@ Router(config-if)#
 ```
 </details>
 
+---
 
+#### 11.2 BGP authentication
 
+BGP can use a password to create adjacency. This password must be enable globally but configure on each interface connected to another OSPF router.
+
+Here is an example of BGP configuration using a password:
+
+``` pascal
+neighbor {ip-address | peer-group-name} password string
+```
 
 ---
 
