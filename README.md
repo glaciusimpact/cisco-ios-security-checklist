@@ -17,39 +17,7 @@ Below is a checklist of measures to strengthen the security of Cisco switches an
 | [8. VLAN Attack Protection](#8-vlan-attack-protection)                   | [8.1 VTP mode transparent](#81-vtp-mode-transparent)<br>[8.2 Counter VLAN hopping](#82-counter-vlan-hopping)                                                                                   |
 | [9. Monitoring Protection](#9-monitoring-protection)                     | [9.1 SNMPv3](#91-snmpv3)                                                                                                                                                                       |
 | [10. Service Protection](#10-service-protection)                         | [10.1 NTP authentication](#101-ntp-authentication)                                                                                                                                             |
-| [11. Routing Protection](#11-routing-protection)                         | 11.1 OSPF authentication<br>11.2 BGP authentication                                                                                                                                            |
-
-
-- [ ] [1. Deferrence](#1-deferrence)
-	- [ ] [1.1 Add a warning banner](#11-add-a-warning-banner)
-- [ ] [2. Attack Surface Reduction](#2-attack-surface-reduction)
-	- [ ] [2.1 Disable Telnet](#21-disable-telnet)
-	- [ ] [2.2 Disable Web interfaces](#22-disable-web-interfaces)
-	- [ ] [2.3 Disable FTP](#23-disable-ftp)
-- [ ] [3. Secure local management access](#3-secure-local-management-access)
-	- [ ] [3.1 Use enable secret](#31-use-enable-secret)
-	- [ ] [3.2 Disable enable password](#32-disable-enable-password)
-	- [ ] [3.3 Secure Console access](#33-secure-console-access)
-- [ ] [4. Secure remote management access](#4-secure-remote-management-access)
-	- [ ] [4.1 Enable and setup SSH](#41-enable-and-setup-ssh)
-	- [ ] [4.2 Protect management access with an ACL](#42-protect-management-access-with-an-acl)
-	- [ ] [4.3 Radius access](#43-radius-access)
-- [ ] [5. Preventing loops](#5-preventing-loops)
-	- [ ] [5.1 Spanning-tree](#51-spanning-tree)
-	- [ ] [5.2 VLAN Root Election Protection](#52-vlan-root-election-protection)
-	- [ ] [5.3 BPDU Guard](#53-bpdu-guard)
-	- [ ] [5.4 Storm control](#54-storm-control)
-- [ ] [6. Limit Reconnaissance techniques](#6-limit-reconnaissance-techniques)
-	- [ ] [6.1 Disable CDP](#61-disable-cdp)
-	- [ ] [6.2 Disable LLDP](#62-disable-lldp)
-- [ ] [7. Denial of Service mitigation](#7-denial-of-service-mitigation)
-	- [ ] [7.1 MAC Address Flooding Attack](#71-mac-address-flooding-attack)
-	- [ ] [7.2 DHCP Snooping](#72-dhcp-snooping)
-- [ ] [8. VLAN Attack Protection](#8-vlan-attack-protection)
-	- [ ] [8.1 VTP mode transparent](#81-vtp-mode-transparent)
-	- [ ] [8.2 VLAN hopping](#82-vlan-hopping)
-- [ ] [9. Monitoring Protection](#9-monitoring-protection)
-	- [ ] [9.1 SNMPv3](#91-snmpv3)
+| [11. Routing Protection](#11-routing-protection)                         | [11.1 OSPF authentication](111-ospf-authentication)<br>11.2 BGP authentication                                                                                                                 |
 
 Reference:
 - [Cisco IOS Encryption/Hash](#cisco-ios-encryptionhash)
@@ -1087,6 +1055,38 @@ Switch(config)#ntp server 192.168.10.9 key 1
 Switch(config)#
 ```
 </details>
+
+---
+
+### 11. Routing Protection
+
+#### 11.1 OSPF authentication
+
+OSPF can use a password to create adjacency. This password must be enable globally but configure on each interface connected to another OSPF router.
+
+Here is an example of OSPF configuration using a password:
+
+``` pascal
+router ospf 1
+area 0 authentication
+interface FastEthernet0/1
+ip ospf authentication-key c1$c0 
+```
+
+<details>
+<summary>Output</summary>
+
+``` python
+Router(config)#router ospf 1
+Router(config-router)#area 0 authentication
+Router(config-router)#exit
+Router(config)#interface FastEthernet0/1
+Router(config-if)#ip ospf authentication-key c1$c0  
+Router(config-if)#
+```
+</details>
+
+
 
 
 ---
