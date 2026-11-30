@@ -4,6 +4,22 @@ Below is a checklist of measures to strengthen the security of Cisco switches an
 
 ## Security Checklist
 
+
+| Threat                                                                   | Action                                                                                                                                                                                         |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [1. Deferrence](###1-deferrence)                                         | [1.1 Add a warning banner](#11-add-a-warning-banner)                                                                                                                                           |
+| [2. Attack Surface Reduction](#2-attack-surface-reduction)               | [2.1 Disable Telnet](#21-disable-telnet)<br>[2.2 Disable Web interfaces](#22-disable-web-interfaces)<br>[2.3 Disable FTP](#23-disable-ftp)                                                     |
+| [3. Secure local management access](#3-secure-local-management-access)   | [3.1 Use enable secret](#31-use-enable-secret)<br>[3.2 Disable enable password](#32-disable-enable-password)<br>[3.3 Secure Console access](#33-secure-console-access)                         |
+| [4. Secure remote management access](#4-secure-remote-management-access) | [4.1 Enable and setup SSH](#41-enable-and-setup-ssh)<br>[4.2 Protect management access with an ACL](#42-protect-management-access-with-an-acl)<br>[4.3 Radius access](#43-radius-access)       |
+| [5. Preventing loops](#5-preventing-loops)                               | [5.1 Spanning-tree](#51-spanning-tree)<br>[5.2 VLAN Root Election Protection](#52-vlan-root-election-protection)<br>[5.3 BPDU Guard](#53-bpdu-guard)<br>[5.4 Storm control](#54-storm-control) |
+| [6. Limit Reconnaissance techniques](#6-limit-reconnaissance-techniques) | [6.1 Disable CDP](#61-disable-cdp)<br>[6.2 Disable LLDP](#62-disable-lldp)                                                                                                                     |
+| [7. Denial of Service mitigation](#7-denial-of-service-mitigation)       | [7.1 MAC Address Flooding Attack](#71-mac-address-flooding-attack)<br>[7.2 DHCP Snooping](#72-dhcp-snooping)                                                                                   |
+| [8. VLAN Attack Protection](#8-vlan-attack-protection)                   | [8.1 VTP mode transparent](#81-vtp-mode-transparent)<br>[8.2 VLAN hopping](#82-vlan-hopping)                                                                                                   |
+| [9. Monitoring Protection](#9-monitoring-protection)                     | [9.1 SNMPv3](#91-snmpv3)                                                                                                                                                                       |
+|                                                                          |                                                                                                                                                                                                |
+
+
+
 - [ ] [1. Deferrence](#1-deferrence)
 	- [ ] [1.1 Add a warning banner](#11-add-a-warning-banner)
 - [ ] [2. Attack Surface Reduction](#2-attack-surface-reduction)
